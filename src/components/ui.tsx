@@ -100,6 +100,7 @@ export function PageHeader({ eyebrow, title, sub, query, video = false }: { eyeb
   return (
     <header className="grain relative overflow-hidden bg-ink pb-20 pt-40 text-cream md:pb-28 md:pt-48">
       <div className="absolute inset-0" aria-hidden>
+        <Backdrop opacity="opacity-60" />
         {query && <Photo query={query} />}
         {video && (
           <video className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" autoPlay muted loop playsInline preload="metadata" poster="/videos/hero-poster.jpg">
@@ -121,6 +122,11 @@ export function PageHeader({ eyebrow, title, sub, query, video = false }: { eyeb
 }
 
 /** Local client image with a graceful fallback (placeholder) when the file is missing, so we never show a broken image. */
+/** The client's cityscape photo (from the company profile) as a dimmed section background. Decorative. */
+export function Backdrop({ opacity = 'opacity-25', className = '' }: { opacity?: string; className?: string }) {
+  return <img src="/assets/backdrop/city.jpg" alt="" aria-hidden loading="lazy" decoding="async" className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${opacity} ${className}`} />
+}
+
 /** Fallback for a missing local image: the neutral placeholder with an Unsplash stock photo (if one loads) on top. */
 export function StockFallback({ query, children, index = 0, credit = 'link' }: { query: string; children?: ReactNode; index?: number; credit?: 'link' | 'text' }) {
   return (

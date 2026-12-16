@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink, Mail, MapPin, Navigation, Phone } from 'lucid
 import { company } from '../content'
 import ContactForm from './ContactForm'
 import { OfficeHours } from './OfficeStatus'
-import { Reveal, SectionHead } from './ui'
+import { Backdrop, Reveal, SectionHead } from './ui'
 
 const q = encodeURIComponent(company.mapsQuery)
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${q}`
@@ -40,6 +40,7 @@ function MapEmbed() {
 export function Contact({ home = false }: { home?: boolean }) {
   return (
     <section id="contact" className="grain relative overflow-hidden bg-ink py-24 text-cream md:py-32">
+      <Backdrop opacity="opacity-[0.12]" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-moss/50 blur-[140px]" />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr]">

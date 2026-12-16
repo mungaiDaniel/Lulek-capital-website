@@ -7,11 +7,11 @@ function Tile({ p, hidden }: { p: Partner; hidden?: boolean }) {
   const [bad, setBad] = useState(false)
   const text = !p.showLogo || bad
   return (
-    <li aria-hidden={hidden || undefined} className="partner-tile mr-5 flex h-20 w-44 shrink-0 items-center justify-center rounded-2xl bg-white px-6 shadow-sm ring-1 ring-ink/5">
+    <li aria-hidden={hidden || undefined} className="partner-tile mr-5 flex h-24 w-52 shrink-0 items-center justify-center rounded-2xl bg-white px-6 shadow-sm ring-1 ring-ink/5">
       {text ? (
         <span className="text-center font-display text-lg leading-tight text-ink/60">{p.name}</span>
       ) : (
-        <img src={p.logo} alt={hidden ? '' : p.name} loading="lazy" onError={() => setBad(true)} className="partner-logo max-h-10 w-auto max-w-full object-contain" />
+        <img src={p.logo} alt={hidden ? '' : p.name} loading="lazy" onError={() => setBad(true)} className="partner-logo max-h-14 w-auto max-w-full object-contain" />
       )}
     </li>
   )

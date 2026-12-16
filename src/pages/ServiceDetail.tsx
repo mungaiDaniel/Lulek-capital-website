@@ -6,7 +6,7 @@ import {
 import { PageSeo } from '../components/Seo'
 import TeamPhoto from '../components/TeamPhoto'
 import { serviceIcons } from '../components/serviceIcons'
-import { Button, Eyebrow, Img, Reveal, SectionHead, StockFallback } from '../components/ui'
+import { Backdrop, Button, Eyebrow, Img, Reveal, SectionHead, StockFallback } from '../components/ui'
 import NotFound from './NotFound'
 
 const whatsappLink = (s: Service) =>
@@ -164,6 +164,7 @@ export default function ServiceDetail() {
 
       {/* CTA + related */}
       <section className="grain relative overflow-hidden bg-ink py-24 text-cream md:py-28">
+        <Backdrop opacity="opacity-[0.12]" />
         <div className="pointer-events-none absolute left-1/2 top-0 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-moss/50 blur-[140px]" />
         <div className="relative mx-auto max-w-7xl px-6">
           <div className="mx-auto max-w-3xl text-center">

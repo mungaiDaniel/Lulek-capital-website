@@ -4,7 +4,7 @@ import { ArrowRight, Building2, ChevronDown, Clock, Eye, Globe, Mail, MapPin, Me
 import { PageSeo } from '../components/Seo'
 import Photo from '../components/Photo'
 import TeamPhoto from '../components/TeamPhoto'
-import { Eyebrow, Img, Reveal, SectionHead } from '../components/ui'
+import { Backdrop, Eyebrow, Img, Reveal, SectionHead } from '../components/ui'
 import { company, diaspora, findService, findTeamMember, servicePath, team } from '../content'
 import { cities, guessCity, isOfficeOpen, OFFICE, officeHoursIn, timeIn, type City } from '../lib/timezones'
 
@@ -219,6 +219,7 @@ function BookForm({ city }: { city: City }) {
 
   return (
     <section id="book" className="grain relative scroll-mt-4 overflow-hidden bg-ink py-24 text-cream md:py-32">
+      <Backdrop opacity="opacity-[0.12]" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-moss/50 blur-[140px]" />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <div>

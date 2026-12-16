@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, MapPin } from 'lucide-react'
 import { company, servicePath, services } from '../content'
-import { Logo } from './ui'
+import { Backdrop, Logo } from './ui'
 
 const YEAR = new Date().getFullYear()
 
@@ -23,10 +23,11 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-cream">
+    <footer className="relative overflow-hidden bg-ink text-cream">
+      <Backdrop opacity="opacity-[0.07]" />
       {/* Brand diagonal band on the top edge */}
       <span className="brand-band relative" aria-hidden />
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-7xl px-6">
         <div className="flex flex-col gap-6 border-b border-white/10 py-12 md:flex-row md:items-center md:justify-between">
           <Logo light />
           <p className="max-w-md text-cream/65 md:text-right">{company.tagline}</p>
