@@ -1,34 +1,37 @@
 import { useLocation } from 'react-router-dom'
 
-const SITE = 'https://lulekcapital.co.ke'
+export const SITE = 'https://www.lulekcapitalmanagement.co.ke'
 const BASE = 'Lulek Capital'
 
 const pages: Record<string, { title: string; description: string }> = {
-  '/': { title: `${BASE} | Fund & Wealth Management, Nairobi`, description: 'Research-led fund and wealth management for individuals and institutions in Kenya: money market, fixed income, balanced and equity funds.' },
-  '/about': { title: `About us | ${BASE}`, description: 'Our mission, vision and values: a Nairobi fund manager built on trust, transparency and research-led investing.' },
-  '/solutions': { title: `Investment solutions | ${BASE}`, description: 'Investment strategy, portfolio and fund management, risk management, REITs and institutional mandates, plus our unit trust funds.' },
-  '/approach': { title: `Our approach | ${BASE}`, description: 'A disciplined, research-led process that turns your goals, horizon and risk appetite into a portfolio built to last.' },
-  '/team': { title: `Leadership team | ${BASE}`, description: 'Meet the investors and advisors behind Lulek Capital.' },
-  '/insights': { title: `Insights & market views | ${BASE}`, description: 'Research, market commentary and investor education from the Lulek Capital investment desk.' },
-  '/contact': { title: `Contact us | ${BASE}`, description: 'Speak to a relationship manager and start your investment journey with Lulek Capital in Nairobi.' },
+  '/': { title: `${BASE} | Investment, Wealth & Risk Advisory, Nairobi`, description: 'Nairobi-based financial services firm offering investment advisory, wealth advisory and risk management to individuals and businesses across Eastern Africa and the diaspora.' },
+  '/about': { title: `About us | ${BASE}`, description: 'Our mission, vision and values: a Nairobi financial services firm built on integrity, innovation, transparency and a client-centric approach.' },
+  '/services': { title: `Our services | ${BASE}`, description: 'Investment advisory, wealth advisory, risk management and insurance, mortgage and real estate advisory, diaspora liaison, tax, estate planning and ESG training.' },
+  '/team': { title: `Our team | ${BASE}`, description: 'Meet the leadership team behind Lulek Capital Management Limited in Nairobi.' },
+  '/insights': { title: `Insights, coming soon | ${BASE}`, description: 'Practical guides on diaspora investing, insurance cover and mortgages are on the way from the Lulek Capital team.' },
+  '/contact': { title: `Contact us | ${BASE}`, description: 'Contact Lulek Capital Management Limited at Kenya House Complex, Koinange Street, Nairobi to book a consultation.' },
 }
 
-/** React 19 hoists these tags into <head>. */
-export default function Seo() {
-  const { pathname } = useLocation()
-  const key = pathname.replace(/\/+$/, '') || '/'
-  const known = key in pages
-  const p = pages[known ? key : '/']
-  const url = `${SITE}${known ? key : '/'}`
+/** React 19 hoists <title>, <meta> and <link> rendered anywhere into <head>. Render one per page. */
+export function PageSeo({ title, description, path, noindex = false }: { title: string; description: string; path: string; noindex?: boolean }) {
+  const url = `${SITE}${path}`
   return (
     <>
-      <title>{p.title}</title>
-      <meta name="description" content={p.description} />
+      <title>{title}</title>
+      <meta name="description" content={description} />
       <link rel="canonical" href={url} />
-      <meta property="og:title" content={p.title} />
-      <meta property="og:description" content={p.description} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      {!known && <meta name="robots" content="noindex" />}
+      {noindex && <meta name="robots" content="noindex" />}
     </>
   )
+}
+
+/** Static top-level pages. Detail pages (/services/:slug), /diaspora and the 404 render their own <PageSeo>. */
+export default function RouteSeo() {
+  const { pathname } = useLocation()
+  const key = pathname.replace(/\/+$/, '') || '/'
+  const p = pages[key]
+  return p ? <PageSeo title={p.title} description={p.description} path={key} /> : null
 }

@@ -6,10 +6,12 @@ type Props = {
   index?: number
   orientation?: 'landscape' | 'portrait' | 'squarish'
   className?: string
+  /** 'text' renders the credit as plain text, for places already inside a link (nested links are invalid HTML). */
+  credit?: 'link' | 'text'
 }
 
 /** Fills its parent (position: relative) with an Unsplash photo; falls back to the placeholder look. */
-export default function Photo({ query, index = 0, orientation = 'landscape', className = '' }: Props) {
+export default function Photo({ query, index = 0, orientation = 'landscape', className = '', credit = 'link' }: Props) {
   const [photo, setPhoto] = useState<UnsplashPhoto | null>(null)
   const [loaded, setLoaded] = useState(false)
 
@@ -31,14 +33,18 @@ export default function Photo({ query, index = 0, orientation = 'landscape', cla
         onLoad={() => setLoaded(true)}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${loaded ? 'opacity-100' : 'opacity-0'} ${className}`}
       />
-      <a
-        href={photo.authorUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="absolute bottom-2 right-2 z-10 rounded-full bg-ink/50 px-2 py-0.5 text-[10px] text-cream/80 backdrop-blur hover:text-cream"
-      >
-        {photo.author} · Unsplash
-      </a>
+      {credit === 'link' ? (
+        <a
+          href={photo.authorUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="absolute bottom-2 right-2 z-10 rounded-full bg-ink/50 px-2 py-0.5 text-[10px] text-cream/80 backdrop-blur hover:text-cream"
+        >
+          {photo.author} · Unsplash
+        </a>
+      ) : (
+        <span className="absolute bottom-2 right-2 z-10 rounded-full bg-ink/50 px-2 py-0.5 text-[10px] text-cream/80 backdrop-blur">{photo.author} · Unsplash</span>
+      )}
     </>
   )
 }

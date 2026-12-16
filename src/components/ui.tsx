@@ -17,17 +17,32 @@ export function Reveal({ children, delay = 0, className = '' }: { children: Reac
   )
 }
 
+// TODO(client): a vector logo (SVG/AI/EPS/PDF) is still pending. Drop it at public/assets/brand/logo.svg and it is
+// picked up automatically; until then we fall back to the raster crop taken from the business card.
+const LOGO_SVG = '/assets/brand/logo.svg'
+const LOGO_PNG = '/assets/brand/lulek-logo-from-card.png'
+
 export function Logo({ light = false }: { light?: boolean }) {
+  const [src, setSrc] = useState(LOGO_SVG)
+  // `light` = placed on a dark background. The raster logo has a white background, so on dark the whole lockup
+  // sits in a small rounded cream badge; mix-blend-multiply makes the white background melt into the badge.
   return (
-    <Link to="/" className="flex items-center gap-2.5 group" aria-label="Lulek Capital home">
-      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden>
-        <rect x="0.5" y="0.5" width="33" height="33" rx="9" className={light ? 'fill-white/5 stroke-white/20' : 'fill-ink stroke-ink'} />
-        <path d="M11 8v18h12" stroke="#c8a25c" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M17 8v12h6" stroke={light ? '#f6f1e7' : '#f6f1e7'} strokeWidth="2.4" strokeLinecap="round" opacity=".85" />
-      </svg>
-      <span className={`font-display text-[22px] leading-none tracking-tight ${light ? 'text-cream' : 'text-ink'}`}>
-        Lulek<span className="text-brass">.</span>
-        <span className={`ml-1.5 font-mono text-[10px] uppercase tracking-[0.25em] align-middle ${light ? 'text-cream/50' : 'text-stone'}`}>Capital</span>
+    <Link
+      to="/"
+      aria-label="Lulek Capital Management home"
+      className={`group inline-flex items-center gap-2.5 ${light ? 'rounded-full bg-cream py-1.5 pl-2 pr-4 shadow-lg shadow-black/20' : ''}`}
+    >
+      <img
+        src={src}
+        onError={() => setSrc((cur) => (cur === LOGO_SVG ? LOGO_PNG : cur))}
+        alt=""
+        width={44}
+        height={32}
+        className="h-8 w-auto mix-blend-multiply"
+      />
+      <span className="leading-none">
+        <span className="block font-display text-[21px] tracking-tight text-green">Lulek</span>
+        <span className="mt-0.5 block font-mono text-[8.5px] uppercase tracking-[0.2em] text-stone">Capital Management</span>
       </span>
     </Link>
   )
@@ -35,8 +50,8 @@ export function Logo({ light = false }: { light?: boolean }) {
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] ${light ? 'text-brass-2' : 'text-moss'}`}>
-      <span className="h-px w-6 bg-brass" />
+    <span className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] ${light ? 'text-gold-2' : 'text-green'}`}>
+      <span className="h-px w-6 bg-gold" />
       {children}
     </span>
   )
@@ -66,10 +81,10 @@ export function Counter({ value, prefix = '', suffix = '' }: { value: number; pr
   return <span ref={ref} className="tabular-nums">{prefix}{display}{suffix}</span>
 }
 
-export function Button({ children, href = '/', variant = 'brass', className = '' }: { children: ReactNode; href?: string; variant?: 'brass' | 'ghost' | 'ink' | 'ghostDark'; className?: string }) {
+export function Button({ children, href = '/', variant = 'gold', className = '' }: { children: ReactNode; href?: string; variant?: 'gold' | 'ghost' | 'ink' | 'ghostDark'; className?: string }) {
   const styles = {
-    brass: 'bg-brass text-ink hover:bg-brass-2',
-    ink: 'bg-ink text-cream hover:bg-moss',
+    gold: 'bg-gold text-ink hover:bg-gold-2',
+    ink: 'bg-ink text-cream hover:bg-green',
     ghost: 'border border-cream/25 text-cream hover:bg-cream/10',
     ghostDark: 'border border-ink/20 text-ink hover:bg-ink/5',
   }[variant]
@@ -103,4 +118,21 @@ export function PageHeader({ eyebrow, title, sub, query, video = false }: { eyeb
       </div>
     </header>
   )
+}
+
+/** Local client image with a graceful fallback (placeholder) when the file is missing, so we never show a broken image. */
+/** Fallback for a missing local image: the neutral placeholder with an Unsplash stock photo (if one loads) on top. */
+export function StockFallback({ query, children, index = 0, credit = 'link' }: { query: string; children?: ReactNode; index?: number; credit?: 'link' | 'text' }) {
+  return (
+    <>
+      {children ?? <div className="placeholder-img-dark absolute inset-0" />}
+      <Photo query={query} index={index} credit={credit} />
+    </>
+  )
+}
+
+export function Img({ src, alt, className = '', fallback }: { src?: string | null; alt: string; className?: string; fallback: ReactNode }) {
+  const [bad, setBad] = useState(false)
+  if (!src || bad) return <>{fallback}</>
+  return <img src={src} alt={alt} loading="lazy" onError={() => setBad(true)} className={className} />
 }

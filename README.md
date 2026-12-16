@@ -11,6 +11,10 @@ npm run build    # production build in dist/
 ```
 
 ## Editing content
-All copy (names, numbers, funds, team, testimonials, contacts) is in `src/content.ts` — every value is a placeholder.
+All copy (services, stats, team, partners, contacts) is in `src/content.ts`. Company facts come from `docs/CLIENT_BRIEF.md`, the single source of truth; items marked PLACEHOLDER still need client confirmation.
 Brand colours and fonts are tokens at the top of `src/index.css` (`@theme`).
 Image placeholders use the `.placeholder-img` class — replace with `<img>` when photos arrive.
+
+## Contact form (Formspree)
+
+The enquiry form posts to Formspree through `submitLead()` in `src/lib/leads.ts`. Create a form at formspree.io, then set `VITE_FORMSPREE_ID` (the part after `/f/`) in `.env.local` and in the Vercel project settings, and redeploy. **Until it is set nothing is delivered**: the form still shows the success state (and logs in dev). See `.env.example`.

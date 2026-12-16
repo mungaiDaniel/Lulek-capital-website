@@ -33,8 +33,7 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="flex items-center gap-2">
-          <Link to="/contact" className="hidden rounded-full px-4 py-2 text-sm text-cream/75 hover:text-cream md:block">Client login</Link>
-          <Link to="/contact" className="hidden rounded-full bg-brass px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-brass-2 sm:block">Open account</Link>
+          <Link to="/contact" className="hidden rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-gold-2 sm:block">Book a consultation</Link>
           <button onClick={() => setOpen(!open)} className="rounded-full p-2 text-cream lg:hidden" aria-label="Toggle menu">
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -53,7 +52,7 @@ export default function Navbar() {
                 {n.label}
               </Link>
             ))}
-            <Link to="/contact" onClick={() => setOpen(false)} className="mt-3 block rounded-full bg-brass px-5 py-3.5 text-center font-medium text-ink">Open account</Link>
+            <Link to="/contact" onClick={() => setOpen(false)} className="mt-3 block rounded-full bg-gold px-5 py-3.5 text-center font-medium text-ink">Book a consultation</Link>
           </motion.div>
         )}
       </AnimatePresence>
